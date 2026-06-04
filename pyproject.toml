@@ -1,0 +1,44 @@
+[project]
+name = "fastapidemo"
+version = "0.1.0"
+description = "Multi-user API credential management portal with a built-in HTTP playground"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "bcrypt>=4.0,<5.0",
+    "fastapi[standard]>=0.136.3",
+    "httpx>=0.28.1",
+    "passlib[bcrypt]>=1.7.4",
+    "pydantic[email]>=2.13.4",
+    "python-jose[cryptography]>=3.5.0",
+    "sqlmodel>=0.0.38",
+]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "mypy",
+  "ruff",
+  "pre-commit",
+  "pytest-asyncio>=1.4.0",
+  "httpx>=0.28.1",
+  "respx>=0.23.1",
+]
+
+[tool.ruff]
+line-length = 100
+fix = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+mypy_path = "src"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+testpaths = ["src/tests"]
